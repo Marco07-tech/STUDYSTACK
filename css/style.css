@@ -1,0 +1,52 @@
+/* Neubrutalism: thick borders, hard offset shadows, flat bright colors, bold type */
+:root { --bg:#FFF6DD; --ink:#111; --yellow:#FFD93D; --pink:#FF8FAB; --blue:#74C0FC; --green:#8CE99A; --purple:#B197FC; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial, Helvetica, sans-serif; line-height:1.45; }
+.container { max-width:900px; margin:0 auto; padding:20px 16px 40px; }
+.hidden { display:none !important; }
+.card { background:#fff; border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:18px; margin-bottom:22px; }
+.hero { background:var(--yellow); }
+h1 { font-size:clamp(36px,9vw,64px); margin:0 0 6px; letter-spacing:-1px; }
+h2 { margin:0 0 12px; font-size:22px; }
+h3 { margin:16px 0 8px; font-size:16px; }
+.hero p { margin:0; font-size:18px; font-weight:bold; }
+select, input[type=number], input[type=text], .linkform input { font:inherit; font-weight:bold; padding:10px; border:3px solid var(--ink); background:#fff; border-radius:0; box-shadow:3px 3px 0 var(--ink); max-width:100%; }
+select { width:100%; }
+label { font-weight:bold; display:block; margin-bottom:6px; }
+.btn, .mini { font:inherit; font-weight:bold; border:3px solid var(--ink); background:var(--blue); box-shadow:4px 4px 0 var(--ink); padding:10px 16px; cursor:pointer; border-radius:0; color:var(--ink); transition:transform .12s ease, box-shadow .12s ease; }
+.mini { padding:3px 9px; font-size:13px; box-shadow:2px 2px 0 var(--ink); background:var(--yellow); }
+.btn.small { padding:8px 12px; }
+.btn:hover { transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink); }
+.mini:hover { transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink); }
+.btn:active, .mini:active { transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink); }
+#reset-btn { background:var(--pink); }
+:focus-visible { outline:3px solid var(--purple); outline-offset:2px; }
+.tag { display:inline-block; background:var(--purple); border:2px solid var(--ink); padding:1px 8px; font-size:13px; font-weight:bold; }
+.tag.yt { background:var(--pink); } .tag.notes { background:var(--green); }
+.skill { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 0; border-bottom:2px dashed var(--ink); transition:opacity .2s ease; }
+.skill-row { display:flex; align-items:center; gap:10px; flex:1; min-width:200px; margin:0; cursor:pointer; }
+.skill.done .name { text-decoration:line-through; opacity:.6; }
+.hrs { margin-left:auto; font-size:14px; }
+input[type=checkbox] { appearance:none; -webkit-appearance:none; width:26px; height:26px; border:3px solid var(--ink); background:#fff; cursor:pointer; flex:none; margin:0; transition:background-color .15s ease, transform .12s ease; }
+input[type=checkbox]:checked { background:var(--green); transform:scale(1.05); }
+input[type=checkbox]:checked::after { content:"\2713"; display:block; text-align:center; font-weight:bold; line-height:20px; }
+.links { width:100%; margin:0; padding-left:0; list-style:none; }
+.links li { padding:4px 0; }
+.links a { color:var(--ink); font-weight:bold; }
+.msg { color:#B00020; font-weight:bold; margin:4px 0; width:100%; }
+.big { font-size:22px; font-weight:bold; margin:0 0 10px; }
+.progress { height:30px; border:3px solid var(--ink); background:#fff; margin-bottom:14px; }
+#progress-fill { height:100%; width:0; transition:width .35s ease, background-color .3s ease; }
+.chip { display:inline-block; background:var(--yellow); border:2px solid var(--ink); padding:2px 8px; margin:3px 4px 3px 0; font-size:14px; }
+.next-up { background:var(--pink); border:3px solid var(--ink); box-shadow:5px 5px 0 var(--ink); padding:14px; margin-bottom:16px; animation:popIn .25s ease-out both; }
+.next-up h3 { margin:0 0 8px; }
+.next-up .links { margin-bottom:10px; }
+.week-card { border:3px solid var(--ink); background:var(--blue); box-shadow:4px 4px 0 var(--ink); padding:10px 14px; margin:0 4px 16px 0; animation:popIn .25s ease-out both; }
+.week-card h3 { margin:0 0 6px; } .week-card small { font-weight:normal; }
+.plan-skill { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:4px 0; }
+.total, .ok { font-weight:bold; }
+footer { margin-top:16px; font-size:13px; }
+.card:not(.hidden) { animation:popIn .25s ease-out both; }
+@keyframes popIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media (max-width:600px) { .card { padding:14px; } h2 { font-size:19px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
